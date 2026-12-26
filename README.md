@@ -16,12 +16,12 @@
 | 现场调研报告 | 独立报告，含六角色合成陈述、流程、四来源核对和待核实项 | [02-现场调研报告](docs/02-现场调研报告.md) |
 | 技术方案 | 架构、模型、工具、状态机、安全、API、测试与限制 | [03-智能体系统技术方案](docs/03-智能体系统技术方案.md) |
 | 可运行代码 | FastAPI 后端 + React 19/TypeScript 前端 | `backend/`、`frontend/` |
-| 模型接入 | DeepSeek/Ollama OpenAI 兼容工具调用；密钥只走环境变量 | `backend/app/model.py`、`.env.example` |
+| 模型接入 | DeepSeek/Ollama OpenAI 兼容工具调用；密钥只走环境变量；**DeepSeek 真实调用证据已生成** | `backend/app/model.py`、[real-model-run.json](docs/evidence/real-model-run.json) |
 | 智能体机制 | 模型—工具循环、工具白名单、工作流编排、输出复核 | `backend/app/agent.py`、`backend/app/tools.py` |
 | 人工确认 | 复核人批准/退回，一次运行只能确认一次，不产生外部写入 | 前端人工闸门、`/api/confirmations` |
 | 审计与回放 | JSONL 追加记录、运行轨迹、SHA-256 完整性校验 | `/api/runs/{run_id}/replay` |
 | 负例拒答 | 注入、核赔/赔付、自动外发和疑似真实身份信息拦截 | `backend/tests/test_agent.py` |
-| 运行证据 | 17 项后端测试、离线端到端记录、浏览器截图、前端构建、CI | `docs/evidence/`、`.github/workflows/verify.yml` |
+| 运行证据 | 17 项后端测试、离线端到端记录、DeepSeek 真实模型记录、浏览器截图、前端构建、CI | `docs/evidence/`、`.github/workflows/verify.yml` |
 | 六框架加分实践 | 真实离线实验 6/6、16 项框架测试；Dify 仅结构验证，不冒充服务实跑 | `framework-labs/README.md`、`framework-labs/evidence/summary.json` |
 
 原始九阶段材料仍保留在[九阶段实训报告](docs/卡尔德保险-九阶段实训报告.md)。三份课程任务是从该合成案例中拆分、补全并按实际 v2 系统重写的独立交付物。
@@ -115,7 +115,9 @@ OLLAMA_MODEL=qwen2.5:7b
 .venv/bin/python scripts/model_smoke.py
 ```
 
-只有真实模型调用成功、完成只读工具流程且未降级时，脚本才生成 `docs/evidence/real-model-run.json`。当前仓库中的离线记录**不是**真实模型返回证据。
+只有真实模型调用成功、完成只读工具流程且未降级时，脚本才生成 `docs/evidence/real-model-run.json`。
+
+仓库中已入库的 [real-model-run.json](docs/evidence/real-model-run.json) 是 2026-12-26 用 DeepSeek 实际运行生成的真实调用证据：`provider=deepseek`、`model=deepseek-chat`、`is_real_model_call=true`，含两次工具调用、DeepSeek 请求 ID 和 token 用量。离线记录 `offline-run.json` 仍单独保留，两者不可混用。
 
 ## 4. 自动化验证
 
@@ -138,7 +140,7 @@ cd frontend && npm ci && npm run build && cd ..
 - [离线端到端运行记录](docs/evidence/offline-run.json)：真实执行的离线工具流程，明确 `evidence_type=offline_end_to_end_not_real_model`；
 - [后端 JUnit 结果](docs/evidence/backend-junit.xml)：17 项自动测试的原始结构化结果；
 - [浏览器验收记录](docs/evidence/browser-verification.md)及[桌面首页](docs/evidence/desktop-home.jpg)、[核心流程](docs/evidence/browser-core-flow.jpg)、[安全拒答](docs/evidence/browser-safety-refusal.jpg)：真实操作步骤、截图与证据限制；
-- 真实模型运行记录需按第 3 节配置后生成，不能用 Mock 或离线夹具替代。
+- [DeepSeek 真实模型运行记录](docs/evidence/real-model-run.json)：`provider=deepseek`、`is_real_model_call=true`，含真实请求 ID 与 token 用量，不含密钥或身份信息；
 
 ## 5. 系统如何体现“智能体”
 
@@ -194,4 +196,4 @@ cd frontend && npm ci && npm run build && cd ..
 - 现状业务基线仍为“待采集”，不虚构效率提升、准确率或 ROI；
 - 当前 MVP 不包含生产级登录、权限、数据库和多租户隔离；
 - JSONL 适用于课程单实例演示，生产审计需要持久化、防篡改和访问控制；
-- 默认离线模式只证明系统流程可复现；真实模型证据必须在有效配置下实际运行后生成。
+- 默认离线模式只证明系统流程可复现；真实模型证据来自 2026-12-26 的 DeepSeek 单次冒烟运行，只说明模型能按协议调用只读工具，不代表准确率、效果或生产可用性评估。
