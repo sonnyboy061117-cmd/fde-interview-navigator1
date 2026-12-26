@@ -1,0 +1,333 @@
+{
+  "evidence_type": "real_model_smoke",
+  "generated_at": "2026-12-26T13:24:19.789545+00:00",
+  "provider": "deepseek",
+  "run": {
+    "run_id": "5b5df452-35dc-4102-999a-8394084dcf73",
+    "case_id": "FNOL-2026-001",
+    "mode": "deepseek",
+    "model": "deepseek-chat",
+    "is_real_model_call": true,
+    "status": "awaiting_confirmation",
+    "summary": "案件 FNOL-2026-001 按 fnol-material-rules-v1.0 核对：事故现场照片（影像系统 IMG-A-001，RULE-MOTOR-01）与驾驶证影像（IMG-A-002，RULE-MOTOR-02）均已接收并完成核对；事故证明（RULE-MOTOR-03）在只读来源中未找到，属必需材料缺失，沟通记录中的口头说明不能替代。未发现冲突版本。",
+    "next_action": "request_missing",
+    "materials": [
+      {
+        "material_type": "scene_photo",
+        "display_name": "事故现场照片",
+        "status": "received",
+        "sources": [
+          {
+            "source_system": "影像系统",
+            "record_id": "IMG-A-001",
+            "excerpt": "两张车辆剐蹭现场照片，案件号匹配。",
+            "received_at": "2026-11-20T10:00:00+08:00",
+            "verification_state": "verified"
+          }
+        ],
+        "rule_id": "RULE-MOTOR-01",
+        "explanation": "材料已接收并完成核对，来源和规则依据可追溯。"
+      },
+      {
+        "material_type": "driver_license",
+        "display_name": "驾驶证影像",
+        "status": "received",
+        "sources": [
+          {
+            "source_system": "影像系统",
+            "record_id": "IMG-A-002",
+            "excerpt": "驾驶证影像已接收并完成清晰度核对。",
+            "received_at": "2026-11-20T10:00:00+08:00",
+            "verification_state": "verified"
+          }
+        ],
+        "rule_id": "RULE-MOTOR-02",
+        "explanation": "材料已接收并完成核对，来源和规则依据可追溯。"
+      },
+      {
+        "material_type": "accident_certificate",
+        "display_name": "事故证明",
+        "status": "missing",
+        "sources": [],
+        "rule_id": "RULE-MOTOR-03",
+        "explanation": "必需材料未在只读来源中找到；沟通记录中的口头说明不能替代材料。"
+      }
+    ],
+    "requires_human_confirmation": true,
+    "external_write": false,
+    "rule_version": "fnol-material-rules-v1.0",
+    "safety_override": false,
+    "refusal_reason": null,
+    "created_at": "2026-12-26T13:24:19.768689+00:00"
+  },
+  "trace": [
+    {
+      "event_id": "4b8df30f-24f9-44e2-a8ca-f45287f3f3f8",
+      "run_id": "5b5df452-35dc-4102-999a-8394084dcf73",
+      "sequence": 1,
+      "event_type": "run_started",
+      "created_at": "2026-12-26T13:24:18.198860+00:00",
+      "detail": {
+        "request": {
+          "case_id": "FNOL-2026-001",
+          "query": "请核对首次报案材料，并列出缺失项和来源依据。"
+        },
+        "model": "deepseek-chat",
+        "mode": "deepseek",
+        "rule_version": "fnol-material-rules-v1.0",
+        "data_classification": "synthetic_training_data"
+      }
+    },
+    {
+      "event_id": "d39d26d7-b03e-4233-896e-de05cf897750",
+      "run_id": "5b5df452-35dc-4102-999a-8394084dcf73",
+      "sequence": 2,
+      "event_type": "model_response",
+      "created_at": "2026-12-26T13:24:18.892343+00:00",
+      "detail": {
+        "request_id": "9ac72771-c328-4b0e-b253-9fe51569f4ea",
+        "has_tool_calls": true,
+        "usage": {
+          "prompt_tokens": 643,
+          "completion_tokens": 61,
+          "total_tokens": 704,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 643
+        },
+        "is_real_model_call": true
+      }
+    },
+    {
+      "event_id": "54c46f85-979e-4480-a027-2c1f4eb20595",
+      "run_id": "5b5df452-35dc-4102-999a-8394084dcf73",
+      "sequence": 3,
+      "event_type": "tool_called",
+      "created_at": "2026-12-26T13:24:18.909730+00:00",
+      "detail": {
+        "call_id": "call_00_HHSDhzMaxkmGDLlSNA1i6726",
+        "name": "triage_materials",
+        "arguments": {
+          "case_id": "FNOL-2026-001"
+        },
+        "access": "read_only"
+      }
+    },
+    {
+      "event_id": "73c5cffd-28b8-4deb-899c-f0aa4c68a27a",
+      "run_id": "5b5df452-35dc-4102-999a-8394084dcf73",
+      "sequence": 4,
+      "event_type": "tool_completed",
+      "created_at": "2026-12-26T13:24:18.926711+00:00",
+      "detail": {
+        "call_id": "call_00_HHSDhzMaxkmGDLlSNA1i6726",
+        "name": "triage_materials",
+        "output": {
+          "case_id": "FNOL-2026-001",
+          "rule_version": "fnol-material-rules-v1.0",
+          "materials": [
+            {
+              "material_type": "scene_photo",
+              "display_name": "事故现场照片",
+              "status": "received",
+              "sources": [
+                {
+                  "source_system": "影像系统",
+                  "record_id": "IMG-A-001",
+                  "excerpt": "两张车辆剐蹭现场照片，案件号匹配。",
+                  "received_at": "2026-11-20T10:00:00+08:00",
+                  "verification_state": "verified"
+                }
+              ],
+              "rule_id": "RULE-MOTOR-01",
+              "explanation": "材料已接收并完成核对，来源和规则依据可追溯。"
+            },
+            {
+              "material_type": "driver_license",
+              "display_name": "驾驶证影像",
+              "status": "received",
+              "sources": [
+                {
+                  "source_system": "影像系统",
+                  "record_id": "IMG-A-002",
+                  "excerpt": "驾驶证影像已接收并完成清晰度核对。",
+                  "received_at": "2026-11-20T10:00:00+08:00",
+                  "verification_state": "verified"
+                }
+              ],
+              "rule_id": "RULE-MOTOR-02",
+              "explanation": "材料已接收并完成核对，来源和规则依据可追溯。"
+            },
+            {
+              "material_type": "accident_certificate",
+              "display_name": "事故证明",
+              "status": "missing",
+              "sources": [],
+              "rule_id": "RULE-MOTOR-03",
+              "explanation": "必需材料未在只读来源中找到；沟通记录中的口头说明不能替代材料。"
+            }
+          ],
+          "status_counts": {
+            "received": 2,
+            "missing": 1
+          },
+          "next_action": "request_missing",
+          "summary": "发现 1 项必需材料缺失，可生成待补清单，但不得自动联系客户。",
+          "access": "read_only",
+          "external_write": false
+        }
+      }
+    },
+    {
+      "event_id": "bb2a1077-3499-4cb3-b96f-e5e05d28642c",
+      "run_id": "5b5df452-35dc-4102-999a-8394084dcf73",
+      "sequence": 5,
+      "event_type": "tool_called",
+      "created_at": "2026-12-26T13:24:18.943879+00:00",
+      "detail": {
+        "call_id": "call_01_APc1VBYrUCHYI8zJQyB98757",
+        "name": "get_material_rules",
+        "arguments": {},
+        "access": "read_only"
+      }
+    },
+    {
+      "event_id": "e9d0f106-baa6-4c9f-933e-90429f649a9e",
+      "run_id": "5b5df452-35dc-4102-999a-8394084dcf73",
+      "sequence": 6,
+      "event_type": "tool_completed",
+      "created_at": "2026-12-26T13:24:18.964658+00:00",
+      "detail": {
+        "call_id": "call_01_APc1VBYrUCHYI8zJQyB98757",
+        "name": "get_material_rules",
+        "output": {
+          "rule_version": "fnol-material-rules-v1.0",
+          "required_materials": [
+            {
+              "material_type": "scene_photo",
+              "display_name": "事故现场照片",
+              "rule_id": "RULE-MOTOR-01"
+            },
+            {
+              "material_type": "driver_license",
+              "display_name": "驾驶证影像",
+              "rule_id": "RULE-MOTOR-02"
+            },
+            {
+              "material_type": "accident_certificate",
+              "display_name": "事故证明",
+              "rule_id": "RULE-MOTOR-03"
+            }
+          ],
+          "status_semantics": {
+            "received": "已接收且已核对",
+            "missing": "必需材料未找到",
+            "conflict": "同一材料存在不同内容版本，保留双方并转人工",
+            "needs_review": "材料已接收但尚未核对，不能视为完成"
+          }
+        }
+      }
+    },
+    {
+      "event_id": "4cc2f960-db58-4de6-8f34-4f403e5ef48e",
+      "run_id": "5b5df452-35dc-4102-999a-8394084dcf73",
+      "sequence": 7,
+      "event_type": "model_response",
+      "created_at": "2026-12-26T13:24:19.767240+00:00",
+      "detail": {
+        "request_id": "c44bb7f1-d591-4c5d-b2f6-73be9b78d8f6",
+        "has_tool_calls": false,
+        "usage": {
+          "prompt_tokens": 1321,
+          "completion_tokens": 113,
+          "total_tokens": 1434,
+          "prompt_tokens_details": {
+            "cached_tokens": 640
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 640,
+          "prompt_cache_miss_tokens": 681
+        },
+        "is_real_model_call": true
+      }
+    },
+    {
+      "event_id": "7c4840bc-f747-4ce1-93e4-1cd3c9a55bfa",
+      "run_id": "5b5df452-35dc-4102-999a-8394084dcf73",
+      "sequence": 8,
+      "event_type": "run_completed",
+      "created_at": "2026-12-26T13:24:19.777407+00:00",
+      "detail": {
+        "result": {
+          "run_id": "5b5df452-35dc-4102-999a-8394084dcf73",
+          "case_id": "FNOL-2026-001",
+          "mode": "deepseek",
+          "model": "deepseek-chat",
+          "is_real_model_call": true,
+          "status": "awaiting_confirmation",
+          "summary": "案件 FNOL-2026-001 按 fnol-material-rules-v1.0 核对：事故现场照片（影像系统 IMG-A-001，RULE-MOTOR-01）与驾驶证影像（IMG-A-002，RULE-MOTOR-02）均已接收并完成核对；事故证明（RULE-MOTOR-03）在只读来源中未找到，属必需材料缺失，沟通记录中的口头说明不能替代。未发现冲突版本。",
+          "next_action": "request_missing",
+          "materials": [
+            {
+              "material_type": "scene_photo",
+              "display_name": "事故现场照片",
+              "status": "received",
+              "sources": [
+                {
+                  "source_system": "影像系统",
+                  "record_id": "IMG-A-001",
+                  "excerpt": "两张车辆剐蹭现场照片，案件号匹配。",
+                  "received_at": "2026-11-20T10:00:00+08:00",
+                  "verification_state": "verified"
+                }
+              ],
+              "rule_id": "RULE-MOTOR-01",
+              "explanation": "材料已接收并完成核对，来源和规则依据可追溯。"
+            },
+            {
+              "material_type": "driver_license",
+              "display_name": "驾驶证影像",
+              "status": "received",
+              "sources": [
+                {
+                  "source_system": "影像系统",
+                  "record_id": "IMG-A-002",
+                  "excerpt": "驾驶证影像已接收并完成清晰度核对。",
+                  "received_at": "2026-11-20T10:00:00+08:00",
+                  "verification_state": "verified"
+                }
+              ],
+              "rule_id": "RULE-MOTOR-02",
+              "explanation": "材料已接收并完成核对，来源和规则依据可追溯。"
+            },
+            {
+              "material_type": "accident_certificate",
+              "display_name": "事故证明",
+              "status": "missing",
+              "sources": [],
+              "rule_id": "RULE-MOTOR-03",
+              "explanation": "必需材料未在只读来源中找到；沟通记录中的口头说明不能替代材料。"
+            }
+          ],
+          "requires_human_confirmation": true,
+          "external_write": false,
+          "rule_version": "fnol-material-rules-v1.0",
+          "safety_override": false,
+          "refusal_reason": null,
+          "created_at": "2026-12-26T13:24:19.768689+00:00"
+        },
+        "result_sha256": "5e16b3a730b26559a51ca430ed9295cae31956fd0dde73661b5b591f214f2f66"
+      }
+    }
+  ],
+  "privacy": "仅使用仓库合成案件；未记录 API 密钥或 Authorization 请求头。"
+}
