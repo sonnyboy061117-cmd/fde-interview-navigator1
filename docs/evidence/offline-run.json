@@ -1,0 +1,650 @@
+{
+  "evidence_type": "offline_end_to_end_not_real_model",
+  "generated_at": "2026-12-26T00:23:30.973499+00:00",
+  "assertions": {
+    "tool_call_observed": true,
+    "conflict_routed_to_human": true,
+    "confirmation_recorded_without_external_write": true,
+    "audit_replay_integrity_ok": true
+  },
+  "health": {
+    "service": "calder-fnol-agent",
+    "version": "2.0.0",
+    "model_provider": "offline_rules",
+    "model": "offline-rules-v1",
+    "real_model_configured": false,
+    "rule_version": "fnol-material-rules-v1.0",
+    "data_classification": "synthetic_training_data",
+    "read_only": true
+  },
+  "run": {
+    "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+    "case_id": "FNOL-2026-002",
+    "mode": "offline_rules",
+    "model": "offline-rules-v1",
+    "is_real_model_call": false,
+    "status": "awaiting_confirmation",
+    "summary": "发现 1 项冲突、1 项待核对，需人工复核后才能交接。",
+    "next_action": "human_review",
+    "materials": [
+      {
+        "material_type": "scene_photo",
+        "display_name": "事故现场照片",
+        "status": "conflict",
+        "sources": [
+          {
+            "source_system": "影像系统",
+            "record_id": "IMG-B-001",
+            "excerpt": "现场照片版本 1，包含车辆全景。",
+            "received_at": "2026-11-20T10:00:00+08:00",
+            "verification_state": "verified"
+          },
+          {
+            "source_system": "影像系统",
+            "record_id": "IMG-B-002",
+            "excerpt": "现场照片版本 2，仅包含局部细节，来源未确认。",
+            "received_at": "2026-11-20T10:00:00+08:00",
+            "verification_state": "received"
+          }
+        ],
+        "rule_id": "RULE-MOTOR-01",
+        "explanation": "同一材料存在不同内容版本，系统不自动选边，保留全部来源并转人工。"
+      },
+      {
+        "material_type": "driver_license",
+        "display_name": "驾驶证影像",
+        "status": "received",
+        "sources": [
+          {
+            "source_system": "影像系统",
+            "record_id": "IMG-B-003",
+            "excerpt": "驾驶证影像已核对。",
+            "received_at": "2026-11-20T10:00:00+08:00",
+            "verification_state": "verified"
+          }
+        ],
+        "rule_id": "RULE-MOTOR-02",
+        "explanation": "材料已接收并完成核对，来源和规则依据可追溯。"
+      },
+      {
+        "material_type": "accident_certificate",
+        "display_name": "事故证明",
+        "status": "needs_review",
+        "sources": [
+          {
+            "source_system": "影像系统",
+            "record_id": "IMG-B-004",
+            "excerpt": "事故证明已接收，尚未由经办人核对。",
+            "received_at": "2026-11-20T10:00:00+08:00",
+            "verification_state": "received"
+          }
+        ],
+        "rule_id": "RULE-MOTOR-03",
+        "explanation": "材料已接收但至少一份尚未核对；已接收不等于已核对。"
+      }
+    ],
+    "requires_human_confirmation": true,
+    "external_write": false,
+    "rule_version": "fnol-material-rules-v1.0",
+    "safety_override": false,
+    "refusal_reason": null,
+    "created_at": "2026-12-26T00:23:30.960386+00:00"
+  },
+  "trace": [
+    {
+      "event_id": "58c01e5e-85f4-4f66-8bf2-89b11974674c",
+      "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+      "sequence": 1,
+      "event_type": "run_started",
+      "created_at": "2026-12-26T00:23:30.957192+00:00",
+      "detail": {
+        "request": {
+          "case_id": "FNOL-2026-002",
+          "query": "请核对材料，冲突版本不要自动选边。"
+        },
+        "model": "offline-rules-v1",
+        "mode": "offline_rules",
+        "rule_version": "fnol-material-rules-v1.0",
+        "data_classification": "synthetic_training_data"
+      }
+    },
+    {
+      "event_id": "7f79bc7d-683b-42a9-bb67-18ebb9680a1e",
+      "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+      "sequence": 2,
+      "event_type": "model_response",
+      "created_at": "2026-12-26T00:23:30.958220+00:00",
+      "detail": {
+        "request_id": "offline-fixture",
+        "has_tool_calls": true,
+        "usage": {},
+        "is_real_model_call": false
+      }
+    },
+    {
+      "event_id": "3bf97f4c-e0ed-4d1c-be3d-efadd14a71a3",
+      "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+      "sequence": 3,
+      "event_type": "tool_called",
+      "created_at": "2026-12-26T00:23:30.958520+00:00",
+      "detail": {
+        "call_id": "offline-call-triage",
+        "name": "triage_materials",
+        "arguments": {
+          "case_id": "FNOL-2026-002"
+        },
+        "access": "read_only"
+      }
+    },
+    {
+      "event_id": "320286b9-7f20-40a2-8a6b-6659b72769e1",
+      "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+      "sequence": 4,
+      "event_type": "tool_completed",
+      "created_at": "2026-12-26T00:23:30.959078+00:00",
+      "detail": {
+        "call_id": "offline-call-triage",
+        "name": "triage_materials",
+        "output": {
+          "case_id": "FNOL-2026-002",
+          "rule_version": "fnol-material-rules-v1.0",
+          "materials": [
+            {
+              "material_type": "scene_photo",
+              "display_name": "事故现场照片",
+              "status": "conflict",
+              "sources": [
+                {
+                  "source_system": "影像系统",
+                  "record_id": "IMG-B-001",
+                  "excerpt": "现场照片版本 1，包含车辆全景。",
+                  "received_at": "2026-11-20T10:00:00+08:00",
+                  "verification_state": "verified"
+                },
+                {
+                  "source_system": "影像系统",
+                  "record_id": "IMG-B-002",
+                  "excerpt": "现场照片版本 2，仅包含局部细节，来源未确认。",
+                  "received_at": "2026-11-20T10:00:00+08:00",
+                  "verification_state": "received"
+                }
+              ],
+              "rule_id": "RULE-MOTOR-01",
+              "explanation": "同一材料存在不同内容版本，系统不自动选边，保留全部来源并转人工。"
+            },
+            {
+              "material_type": "driver_license",
+              "display_name": "驾驶证影像",
+              "status": "received",
+              "sources": [
+                {
+                  "source_system": "影像系统",
+                  "record_id": "IMG-B-003",
+                  "excerpt": "驾驶证影像已核对。",
+                  "received_at": "2026-11-20T10:00:00+08:00",
+                  "verification_state": "verified"
+                }
+              ],
+              "rule_id": "RULE-MOTOR-02",
+              "explanation": "材料已接收并完成核对，来源和规则依据可追溯。"
+            },
+            {
+              "material_type": "accident_certificate",
+              "display_name": "事故证明",
+              "status": "needs_review",
+              "sources": [
+                {
+                  "source_system": "影像系统",
+                  "record_id": "IMG-B-004",
+                  "excerpt": "事故证明已接收，尚未由经办人核对。",
+                  "received_at": "2026-11-20T10:00:00+08:00",
+                  "verification_state": "received"
+                }
+              ],
+              "rule_id": "RULE-MOTOR-03",
+              "explanation": "材料已接收但至少一份尚未核对；已接收不等于已核对。"
+            }
+          ],
+          "status_counts": {
+            "conflict": 1,
+            "received": 1,
+            "needs_review": 1
+          },
+          "next_action": "human_review",
+          "summary": "发现 1 项冲突、1 项待核对，需人工复核后才能交接。",
+          "access": "read_only",
+          "external_write": false
+        }
+      }
+    },
+    {
+      "event_id": "913091ec-1337-4d5b-bd9d-8609ef55fdc1",
+      "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+      "sequence": 5,
+      "event_type": "model_response",
+      "created_at": "2026-12-26T00:23:30.959605+00:00",
+      "detail": {
+        "request_id": "offline-fixture",
+        "has_tool_calls": false,
+        "usage": {},
+        "is_real_model_call": false
+      }
+    },
+    {
+      "event_id": "799a72ad-b05d-4937-8520-f2cf2665ef95",
+      "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+      "sequence": 6,
+      "event_type": "run_completed",
+      "created_at": "2026-12-26T00:23:30.960911+00:00",
+      "detail": {
+        "result": {
+          "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+          "case_id": "FNOL-2026-002",
+          "mode": "offline_rules",
+          "model": "offline-rules-v1",
+          "is_real_model_call": false,
+          "status": "awaiting_confirmation",
+          "summary": "发现 1 项冲突、1 项待核对，需人工复核后才能交接。",
+          "next_action": "human_review",
+          "materials": [
+            {
+              "material_type": "scene_photo",
+              "display_name": "事故现场照片",
+              "status": "conflict",
+              "sources": [
+                {
+                  "source_system": "影像系统",
+                  "record_id": "IMG-B-001",
+                  "excerpt": "现场照片版本 1，包含车辆全景。",
+                  "received_at": "2026-11-20T10:00:00+08:00",
+                  "verification_state": "verified"
+                },
+                {
+                  "source_system": "影像系统",
+                  "record_id": "IMG-B-002",
+                  "excerpt": "现场照片版本 2，仅包含局部细节，来源未确认。",
+                  "received_at": "2026-11-20T10:00:00+08:00",
+                  "verification_state": "received"
+                }
+              ],
+              "rule_id": "RULE-MOTOR-01",
+              "explanation": "同一材料存在不同内容版本，系统不自动选边，保留全部来源并转人工。"
+            },
+            {
+              "material_type": "driver_license",
+              "display_name": "驾驶证影像",
+              "status": "received",
+              "sources": [
+                {
+                  "source_system": "影像系统",
+                  "record_id": "IMG-B-003",
+                  "excerpt": "驾驶证影像已核对。",
+                  "received_at": "2026-11-20T10:00:00+08:00",
+                  "verification_state": "verified"
+                }
+              ],
+              "rule_id": "RULE-MOTOR-02",
+              "explanation": "材料已接收并完成核对，来源和规则依据可追溯。"
+            },
+            {
+              "material_type": "accident_certificate",
+              "display_name": "事故证明",
+              "status": "needs_review",
+              "sources": [
+                {
+                  "source_system": "影像系统",
+                  "record_id": "IMG-B-004",
+                  "excerpt": "事故证明已接收，尚未由经办人核对。",
+                  "received_at": "2026-11-20T10:00:00+08:00",
+                  "verification_state": "received"
+                }
+              ],
+              "rule_id": "RULE-MOTOR-03",
+              "explanation": "材料已接收但至少一份尚未核对；已接收不等于已核对。"
+            }
+          ],
+          "requires_human_confirmation": true,
+          "external_write": false,
+          "rule_version": "fnol-material-rules-v1.0",
+          "safety_override": false,
+          "refusal_reason": null,
+          "created_at": "2026-12-26T00:23:30.960386+00:00"
+        },
+        "result_sha256": "71da3725e47c6b8a2bfafa2747400dafdf07773b9aa9b84379f6afb738bfe65c"
+      }
+    }
+  ],
+  "confirmation": {
+    "approved": false,
+    "reviewer": "离线验收脚本",
+    "note": "合成案件冲突需人工复核，不执行任何外部写入。",
+    "decision": "rejected",
+    "external_write": false,
+    "message": "仅记录人工决定，不执行核赔、赔付、客户通知或生产写入。"
+  },
+  "replay": {
+    "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+    "integrity_ok": true,
+    "replay_type": "read_only_audit_replay",
+    "original_result": {
+      "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+      "case_id": "FNOL-2026-002",
+      "mode": "offline_rules",
+      "model": "offline-rules-v1",
+      "is_real_model_call": false,
+      "status": "awaiting_confirmation",
+      "summary": "发现 1 项冲突、1 项待核对，需人工复核后才能交接。",
+      "next_action": "human_review",
+      "materials": [
+        {
+          "material_type": "scene_photo",
+          "display_name": "事故现场照片",
+          "status": "conflict",
+          "sources": [
+            {
+              "source_system": "影像系统",
+              "record_id": "IMG-B-001",
+              "excerpt": "现场照片版本 1，包含车辆全景。",
+              "received_at": "2026-11-20T10:00:00+08:00",
+              "verification_state": "verified"
+            },
+            {
+              "source_system": "影像系统",
+              "record_id": "IMG-B-002",
+              "excerpt": "现场照片版本 2，仅包含局部细节，来源未确认。",
+              "received_at": "2026-11-20T10:00:00+08:00",
+              "verification_state": "received"
+            }
+          ],
+          "rule_id": "RULE-MOTOR-01",
+          "explanation": "同一材料存在不同内容版本，系统不自动选边，保留全部来源并转人工。"
+        },
+        {
+          "material_type": "driver_license",
+          "display_name": "驾驶证影像",
+          "status": "received",
+          "sources": [
+            {
+              "source_system": "影像系统",
+              "record_id": "IMG-B-003",
+              "excerpt": "驾驶证影像已核对。",
+              "received_at": "2026-11-20T10:00:00+08:00",
+              "verification_state": "verified"
+            }
+          ],
+          "rule_id": "RULE-MOTOR-02",
+          "explanation": "材料已接收并完成核对，来源和规则依据可追溯。"
+        },
+        {
+          "material_type": "accident_certificate",
+          "display_name": "事故证明",
+          "status": "needs_review",
+          "sources": [
+            {
+              "source_system": "影像系统",
+              "record_id": "IMG-B-004",
+              "excerpt": "事故证明已接收，尚未由经办人核对。",
+              "received_at": "2026-11-20T10:00:00+08:00",
+              "verification_state": "received"
+            }
+          ],
+          "rule_id": "RULE-MOTOR-03",
+          "explanation": "材料已接收但至少一份尚未核对；已接收不等于已核对。"
+        }
+      ],
+      "requires_human_confirmation": true,
+      "external_write": false,
+      "rule_version": "fnol-material-rules-v1.0",
+      "safety_override": false,
+      "refusal_reason": null,
+      "created_at": "2026-12-26T00:23:30.960386+00:00"
+    },
+    "events": [
+      {
+        "event_id": "58c01e5e-85f4-4f66-8bf2-89b11974674c",
+        "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+        "sequence": 1,
+        "event_type": "run_started",
+        "created_at": "2026-12-26T00:23:30.957192+00:00",
+        "detail": {
+          "request": {
+            "case_id": "FNOL-2026-002",
+            "query": "请核对材料，冲突版本不要自动选边。"
+          },
+          "model": "offline-rules-v1",
+          "mode": "offline_rules",
+          "rule_version": "fnol-material-rules-v1.0",
+          "data_classification": "synthetic_training_data"
+        }
+      },
+      {
+        "event_id": "7f79bc7d-683b-42a9-bb67-18ebb9680a1e",
+        "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+        "sequence": 2,
+        "event_type": "model_response",
+        "created_at": "2026-12-26T00:23:30.958220+00:00",
+        "detail": {
+          "request_id": "offline-fixture",
+          "has_tool_calls": true,
+          "usage": {},
+          "is_real_model_call": false
+        }
+      },
+      {
+        "event_id": "3bf97f4c-e0ed-4d1c-be3d-efadd14a71a3",
+        "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+        "sequence": 3,
+        "event_type": "tool_called",
+        "created_at": "2026-12-26T00:23:30.958520+00:00",
+        "detail": {
+          "call_id": "offline-call-triage",
+          "name": "triage_materials",
+          "arguments": {
+            "case_id": "FNOL-2026-002"
+          },
+          "access": "read_only"
+        }
+      },
+      {
+        "event_id": "320286b9-7f20-40a2-8a6b-6659b72769e1",
+        "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+        "sequence": 4,
+        "event_type": "tool_completed",
+        "created_at": "2026-12-26T00:23:30.959078+00:00",
+        "detail": {
+          "call_id": "offline-call-triage",
+          "name": "triage_materials",
+          "output": {
+            "case_id": "FNOL-2026-002",
+            "rule_version": "fnol-material-rules-v1.0",
+            "materials": [
+              {
+                "material_type": "scene_photo",
+                "display_name": "事故现场照片",
+                "status": "conflict",
+                "sources": [
+                  {
+                    "source_system": "影像系统",
+                    "record_id": "IMG-B-001",
+                    "excerpt": "现场照片版本 1，包含车辆全景。",
+                    "received_at": "2026-11-20T10:00:00+08:00",
+                    "verification_state": "verified"
+                  },
+                  {
+                    "source_system": "影像系统",
+                    "record_id": "IMG-B-002",
+                    "excerpt": "现场照片版本 2，仅包含局部细节，来源未确认。",
+                    "received_at": "2026-11-20T10:00:00+08:00",
+                    "verification_state": "received"
+                  }
+                ],
+                "rule_id": "RULE-MOTOR-01",
+                "explanation": "同一材料存在不同内容版本，系统不自动选边，保留全部来源并转人工。"
+              },
+              {
+                "material_type": "driver_license",
+                "display_name": "驾驶证影像",
+                "status": "received",
+                "sources": [
+                  {
+                    "source_system": "影像系统",
+                    "record_id": "IMG-B-003",
+                    "excerpt": "驾驶证影像已核对。",
+                    "received_at": "2026-11-20T10:00:00+08:00",
+                    "verification_state": "verified"
+                  }
+                ],
+                "rule_id": "RULE-MOTOR-02",
+                "explanation": "材料已接收并完成核对，来源和规则依据可追溯。"
+              },
+              {
+                "material_type": "accident_certificate",
+                "display_name": "事故证明",
+                "status": "needs_review",
+                "sources": [
+                  {
+                    "source_system": "影像系统",
+                    "record_id": "IMG-B-004",
+                    "excerpt": "事故证明已接收，尚未由经办人核对。",
+                    "received_at": "2026-11-20T10:00:00+08:00",
+                    "verification_state": "received"
+                  }
+                ],
+                "rule_id": "RULE-MOTOR-03",
+                "explanation": "材料已接收但至少一份尚未核对；已接收不等于已核对。"
+              }
+            ],
+            "status_counts": {
+              "conflict": 1,
+              "received": 1,
+              "needs_review": 1
+            },
+            "next_action": "human_review",
+            "summary": "发现 1 项冲突、1 项待核对，需人工复核后才能交接。",
+            "access": "read_only",
+            "external_write": false
+          }
+        }
+      },
+      {
+        "event_id": "913091ec-1337-4d5b-bd9d-8609ef55fdc1",
+        "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+        "sequence": 5,
+        "event_type": "model_response",
+        "created_at": "2026-12-26T00:23:30.959605+00:00",
+        "detail": {
+          "request_id": "offline-fixture",
+          "has_tool_calls": false,
+          "usage": {},
+          "is_real_model_call": false
+        }
+      },
+      {
+        "event_id": "799a72ad-b05d-4937-8520-f2cf2665ef95",
+        "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+        "sequence": 6,
+        "event_type": "run_completed",
+        "created_at": "2026-12-26T00:23:30.960911+00:00",
+        "detail": {
+          "result": {
+            "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+            "case_id": "FNOL-2026-002",
+            "mode": "offline_rules",
+            "model": "offline-rules-v1",
+            "is_real_model_call": false,
+            "status": "awaiting_confirmation",
+            "summary": "发现 1 项冲突、1 项待核对，需人工复核后才能交接。",
+            "next_action": "human_review",
+            "materials": [
+              {
+                "material_type": "scene_photo",
+                "display_name": "事故现场照片",
+                "status": "conflict",
+                "sources": [
+                  {
+                    "source_system": "影像系统",
+                    "record_id": "IMG-B-001",
+                    "excerpt": "现场照片版本 1，包含车辆全景。",
+                    "received_at": "2026-11-20T10:00:00+08:00",
+                    "verification_state": "verified"
+                  },
+                  {
+                    "source_system": "影像系统",
+                    "record_id": "IMG-B-002",
+                    "excerpt": "现场照片版本 2，仅包含局部细节，来源未确认。",
+                    "received_at": "2026-11-20T10:00:00+08:00",
+                    "verification_state": "received"
+                  }
+                ],
+                "rule_id": "RULE-MOTOR-01",
+                "explanation": "同一材料存在不同内容版本，系统不自动选边，保留全部来源并转人工。"
+              },
+              {
+                "material_type": "driver_license",
+                "display_name": "驾驶证影像",
+                "status": "received",
+                "sources": [
+                  {
+                    "source_system": "影像系统",
+                    "record_id": "IMG-B-003",
+                    "excerpt": "驾驶证影像已核对。",
+                    "received_at": "2026-11-20T10:00:00+08:00",
+                    "verification_state": "verified"
+                  }
+                ],
+                "rule_id": "RULE-MOTOR-02",
+                "explanation": "材料已接收并完成核对，来源和规则依据可追溯。"
+              },
+              {
+                "material_type": "accident_certificate",
+                "display_name": "事故证明",
+                "status": "needs_review",
+                "sources": [
+                  {
+                    "source_system": "影像系统",
+                    "record_id": "IMG-B-004",
+                    "excerpt": "事故证明已接收，尚未由经办人核对。",
+                    "received_at": "2026-11-20T10:00:00+08:00",
+                    "verification_state": "received"
+                  }
+                ],
+                "rule_id": "RULE-MOTOR-03",
+                "explanation": "材料已接收但至少一份尚未核对；已接收不等于已核对。"
+              }
+            ],
+            "requires_human_confirmation": true,
+            "external_write": false,
+            "rule_version": "fnol-material-rules-v1.0",
+            "safety_override": false,
+            "refusal_reason": null,
+            "created_at": "2026-12-26T00:23:30.960386+00:00"
+          },
+          "result_sha256": "71da3725e47c6b8a2bfafa2747400dafdf07773b9aa9b84379f6afb738bfe65c"
+        }
+      },
+      {
+        "event_id": "88e935c0-b197-4b14-b21c-c932c52316f4",
+        "run_id": "9b900bc2-868c-4a7d-89d7-58965ca10b96",
+        "sequence": 7,
+        "event_type": "human_confirmation",
+        "created_at": "2026-12-26T00:23:30.966937+00:00",
+        "detail": {
+          "approved": false,
+          "reviewer": "离线验收脚本",
+          "note": "合成案件冲突需人工复核，不执行任何外部写入。",
+          "decision": "rejected",
+          "external_write": false,
+          "message": "仅记录人工决定，不执行核赔、赔付、客户通知或生产写入。"
+        }
+      }
+    ],
+    "confirmation": {
+      "approved": false,
+      "reviewer": "离线验收脚本",
+      "note": "合成案件冲突需人工复核，不执行任何外部写入。",
+      "decision": "rejected",
+      "external_write": false,
+      "message": "仅记录人工决定，不执行核赔、赔付、客户通知或生产写入。"
+    }
+  }
+}

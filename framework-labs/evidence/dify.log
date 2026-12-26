@@ -1,0 +1,8 @@
+FRAMEWORK: Dify
+VERSION: DSL 0.1.5; Dify service not installed
+MODE: offline/structural-validation-only; no mock execution
+IMPLEMENTATION: dify_workflow.yml parsed with PyYAML 6.0.3
+STRUCTURE: {'node_count': 3, 'edge_count': 2, 'node_types': ['code', 'end', 'start'], 'dsl_version': '0.1.5'}
+SERVICE_EXECUTION: NOT_RUN (no import or execution in a Dify service was attempted)
+BOUNDARIES: 不核赔; 不赔付; 不外发; 冲突转人工
+RESULT: PASS (DSL structure only; not a runtime test)

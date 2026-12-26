@@ -1,0 +1,165 @@
+app:
+  description: 保险首次报案材料只读核对；仅使用调用方提供的合成案件 JSON。
+  icon: FNOL
+  icon_background: '#DCE8F5'
+  mode: workflow
+  name: FNOL synthetic read-only material check
+kind: app
+version: 0.1.5
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+  graph:
+    edges:
+      - data:
+          isInIteration: false
+          sourceType: start
+          targetType: code
+        id: start-to-check
+        source: start
+        sourceHandle: source
+        target: check
+        targetHandle: target
+        type: custom
+        zIndex: 0
+      - data:
+          isInIteration: false
+          sourceType: code
+          targetType: end
+        id: check-to-end
+        source: check
+        sourceHandle: source
+        target: end
+        targetHandle: target
+        type: custom
+        zIndex: 0
+    nodes:
+      - data:
+          desc: 只接收合成首次报案材料，不连接外部服务。
+          selected: false
+          title: 合成案件输入
+          type: start
+          variables:
+            - label: 合成案件JSON
+              max_length: 10000
+              options: []
+              placeholder: 粘贴合成案件JSON
+              required: true
+              type: paragraph
+              variable: case_json
+        height: 116
+        id: start
+        position:
+          x: 80
+          y: 240
+        positionAbsolute:
+          x: 80
+          y: 240
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          code: |
+            import json
+
+            def main(case_json: str) -> dict:
+                case = json.loads(case_json)
+                if case.get("synthetic") is not True:
+                    raise ValueError("Only synthetic cases are allowed")
+                materials = case["materials"]
+                missing = [
+                    name for name in case["required_materials"]
+                    if name not in materials
+                ]
+                dates = {
+                    name: value["incident_date"]
+                    for name, value in materials.items()
+                    if "incident_date" in value
+                }
+                conflicts = []
+                if len(set(dates.values())) > 1:
+                    conflicts.append({
+                        "field": "incident_date",
+                        "sources": list(dates),
+                        "values": list(dates.values()),
+                    })
+                result = {
+                    "case_id": case["case_id"],
+                    "status": "needs_human_review" if conflicts else "materials_checked",
+                    "route": "human_review" if conflicts else "no_automatic_action",
+                    "missing_materials": missing,
+                    "conflicts": conflicts,
+                    "boundaries": ["不核赔", "不赔付", "不外发"],
+                }
+                return {"result_json": json.dumps(result, ensure_ascii=False)}
+          code_language: python3
+          desc: 确定性核对缺件与事故日期冲突；冲突只转人工。
+          outputs:
+            result_json:
+              type: string
+          selected: false
+          title: 只读材料核对
+          type: code
+          variables:
+            - value_selector:
+                - start
+                - case_json
+              variable: case_json
+        height: 54
+        id: check
+        position:
+          x: 400
+          y: 240
+        positionAbsolute:
+          x: 400
+          y: 240
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          desc: 返回核对结果，不核赔、不赔付、不外发。
+          outputs:
+            - value_selector:
+                - check
+                - result_json
+              value_type: string
+              variable: result_json
+          selected: false
+          title: 只读结果
+          type: end
+        height: 90
+        id: end
+        position:
+          x: 720
+          y: 240
+        positionAbsolute:
+          x: 720
+          y: 240
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1

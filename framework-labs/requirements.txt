@@ -1,0 +1,8 @@
+# Isolated course labs only; verified with Python 3.12. Do not install into the core app.
+langchain==0.3.27
+langchain-core==0.3.79
+langgraph==0.6.11
+llama-index-core==0.13.6
+crewai==0.203.2
+litellm==1.74.9
+PyYAML==6.0.3

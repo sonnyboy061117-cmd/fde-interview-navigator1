@@ -1,2 +1,13 @@
 .DS_Store
 Thumbs.db
+.env
+.venv/
+.venv-frameworks/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+/tmp/
+framework-labs/.venv/

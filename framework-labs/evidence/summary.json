@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "passed": 6,
+  "total": 6,
+  "experiments": [
+    {
+      "name": "langchain",
+      "command": "python langchain_lab.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "evidence_marker_present": true,
+      "status": "PASS",
+      "stdout_log": "langchain.log",
+      "stdout_sha256": "3c6244331d46085ea3cfdc25b93367142e8187803ea07eec44603415197de6f9",
+      "stderr_log": "langchain.stderr.log"
+    },
+    {
+      "name": "langgraph",
+      "command": "python langgraph_lab.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "evidence_marker_present": true,
+      "status": "PASS",
+      "stdout_log": "langgraph.log",
+      "stdout_sha256": "2f39c25c617cf147e8fbe5b780e3bea328a3d51a3174cc2833f12d90a8f2390a",
+      "stderr_log": "langgraph.stderr.log"
+    },
+    {
+      "name": "llamaindex",
+      "command": "python llamaindex_lab.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "evidence_marker_present": true,
+      "status": "PASS",
+      "stdout_log": "llamaindex.log",
+      "stdout_sha256": "a8c38dae81ba094eb3c18f72ac0cd10aae6eee3d359a203cc0ffcf6e2c938f07",
+      "stderr_log": "llamaindex.stderr.log"
+    },
+    {
+      "name": "crewai",
+      "command": "python crewai_lab.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "evidence_marker_present": true,
+      "status": "PASS",
+      "stdout_log": "crewai.log",
+      "stdout_sha256": "0e0a4f25cfbf269a5143b04a13c86654e119d09e65fb205d6e83fcb5f33c5a48",
+      "stderr_log": "crewai.stderr.log"
+    },
+    {
+      "name": "dify",
+      "command": "python dify_validate.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "evidence_marker_present": true,
+      "status": "PASS",
+      "stdout_log": "dify.log",
+      "stdout_sha256": "c4d5a6d3b628e8b9f0d6048d268f43da2f49e42c52c63e2944f4fb0a3a104f14",
+      "stderr_log": "dify.stderr.log"
+    },
+    {
+      "name": "litellm",
+      "command": "python litellm_lab.py",
+      "exit_code": 0,
+      "timed_out": false,
+      "evidence_marker_present": true,
+      "status": "PASS",
+      "stdout_log": "litellm.log",
+      "stdout_sha256": "fd0faac9d9a5c93761282ffd862ac50a0f1a1b74f2aadb4e8173f9a3043749e2",
+      "stderr_log": "litellm.stderr.log"
+    }
+  ],
+  "note": "Dify PASS is structural validation only, never service execution."
+}

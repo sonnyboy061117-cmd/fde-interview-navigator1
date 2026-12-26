@@ -1,0 +1,9 @@
+FRAMEWORK: LangGraph
+VERSION: 0.6.11
+MODE: offline/mock-lab (deterministic nodes; no LLM configured)
+DATA: synthetic-only; case_id=SYN-FNOL-001
+IMPLEMENTATION: StateGraph: START -> check_materials -> conditional human_review -> END
+ROUTE: human_review
+RESULT_JSON: {"boundaries": ["不核赔", "不赔付", "不外发"], "case_id": "SYN-FNOL-001", "conflicts": [{"field": "incident_date", "sources": ["报案记录", "事故现场照片"], "values": ["2026-01-03", "2026-01-02"]}], "missing_materials": ["维修估价单"], "route": "human_review", "status": "needs_human_review"}
+BOUNDARIES: 不核赔; 不赔付; 不外发; 冲突转人工
+RESULT: PASS (actual framework call and shared contract verified)
