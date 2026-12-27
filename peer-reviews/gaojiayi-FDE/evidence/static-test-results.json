@@ -1,0 +1,161 @@
+{
+  "repository": "https://github.com/gaojiayi0625/FDE",
+  "commit": "1d796f7ed667fc678561867772302b23e61df08c",
+  "total": 21,
+  "passed": 17,
+  "failed": 4,
+  "byCategory": {
+    "静态完整性": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "案例数据": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "核心功能": {
+      "total": 8,
+      "passed": 7,
+      "failed": 1
+    },
+    "需求一致性": {
+      "total": 3,
+      "passed": 0,
+      "failed": 3
+    }
+  },
+  "results": [
+    {
+      "category": "静态完整性",
+      "id": "ST-01",
+      "name": "根目录与 site 发布页一致",
+      "status": "PASS"
+    },
+    {
+      "category": "静态完整性",
+      "id": "ST-02",
+      "name": "无外部脚本或样式依赖",
+      "status": "PASS"
+    },
+    {
+      "category": "静态完整性",
+      "id": "ST-03",
+      "name": "HTML 静态 ID 不重复",
+      "status": "PASS"
+    },
+    {
+      "category": "静态完整性",
+      "id": "ST-04",
+      "name": "声明中文语言与移动端 viewport",
+      "status": "PASS"
+    },
+    {
+      "category": "静态完整性",
+      "id": "ST-05",
+      "name": "README 本地相对链接均可解析",
+      "status": "PASS"
+    },
+    {
+      "category": "案例数据",
+      "id": "DATA-01",
+      "name": "包含三个不同变更单与订单号",
+      "status": "PASS"
+    },
+    {
+      "category": "案例数据",
+      "id": "DATA-02",
+      "name": "每案含三项差异、四系统版本、四项影响",
+      "status": "PASS"
+    },
+    {
+      "category": "案例数据",
+      "id": "DATA-03",
+      "name": "影响项均有证据、规则和下一步",
+      "status": "PASS"
+    },
+    {
+      "category": "案例数据",
+      "id": "DATA-04",
+      "name": "状态枚举与显示标签一致",
+      "status": "PASS"
+    },
+    {
+      "category": "案例数据",
+      "id": "DATA-05",
+      "name": "全部系统卡含版本和更新时间",
+      "status": "PASS"
+    },
+    {
+      "category": "核心功能",
+      "id": "FN-01",
+      "name": "默认展示 OC-2026-0421",
+      "status": "PASS"
+    },
+    {
+      "category": "核心功能",
+      "id": "FN-02",
+      "name": "默认统计为全部4、对齐1、冲突2、人工1",
+      "status": "PASS"
+    },
+    {
+      "category": "核心功能",
+      "id": "FN-03",
+      "name": "默认展示四条影响及首条证据详情",
+      "status": "PASS"
+    },
+    {
+      "category": "核心功能",
+      "id": "FN-04",
+      "name": "版本冲突筛选只保留两条冲突",
+      "status": "PASS"
+    },
+    {
+      "category": "核心功能",
+      "id": "FN-05",
+      "name": "人工确认筛选显示增量产能详情",
+      "status": "PASS"
+    },
+    {
+      "category": "核心功能",
+      "id": "FN-06",
+      "name": "空筛选结果同步清空详情",
+      "status": "FAIL",
+      "evidence": "右侧仍残留旧详情：增量产能"
+    },
+    {
+      "category": "核心功能",
+      "id": "FN-07",
+      "name": "空筛选后恢复全部可重新显示四条",
+      "status": "PASS"
+    },
+    {
+      "category": "核心功能",
+      "id": "FN-08",
+      "name": "口头变更案例保持暂缓放行与待确认值",
+      "status": "PASS"
+    },
+    {
+      "category": "需求一致性",
+      "id": "REQ-01",
+      "name": "支持按订单号输入或检索生成清单",
+      "status": "FAIL",
+      "evidence": "页面仅有三个固定案例按钮，没有订单号输入或检索入口"
+    },
+    {
+      "category": "需求一致性",
+      "id": "REQ-02",
+      "name": "显式展示缺口及待定责任人空位",
+      "status": "FAIL",
+      "evidence": "页面没有“待定责任人”空位；仅个别案例文本提到缺口"
+    },
+    {
+      "category": "需求一致性",
+      "id": "REQ-03",
+      "name": "库存可见、可用、可发三层分别展示",
+      "status": "FAIL",
+      "evidence": "Demo 未分层展示三项库存口径，仅命中：无"
+    }
+  ]
+}
